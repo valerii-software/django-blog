@@ -1,0 +1,7 @@
+*.pyc
+*.pyo
+*.swp
+*~
+.DS_Store
+db.sqlite3
+*.log
