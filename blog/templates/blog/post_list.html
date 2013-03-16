@@ -4,11 +4,13 @@
     {% for post in posts %}
         <div class="post">
             <h2><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></h2>
-            <p>{{ post.pub_date }}</p>
+            <p class="muted"><small>{{ post.pub_date|date:"d.m.Y H:i" }}</small></p>
             <p>{{ post.text|truncatewords:30 }}</p>
+            <p><a href="{% url 'post_detail' post.id %}" class="btn btn-small">Читать дальше &rarr;</a></p>
         </div>
-        <hr>
     {% empty %}
-        <p>Пока нет ни одной записи.</p>
+        <div class="alert">
+            Пока нет ни одной записи.
+        </div>
     {% endfor %}
 {% endblock %}
