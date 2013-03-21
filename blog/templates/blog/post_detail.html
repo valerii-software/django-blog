@@ -11,6 +11,25 @@
                 {{ post.text|linebreaks }}
             </div>
             <p><a href="{% url 'post_list' %}" class="btn">&larr; назад</a></p>
+
+            <hr>
+            <h3>Комментарии</h3>
+            {% for comment in post.comments.all %}
+                <div class="well well-small">
+                    <strong>{{ comment.name }}</strong>
+                    <small class="muted">{{ comment.pub_date|date:"d.m.Y H:i" }}</small>
+                    <p>{{ comment.text|linebreaks }}</p>
+                </div>
+            {% empty %}
+                <p class="muted">Пока нет комментариев.</p>
+            {% endfor %}
+
+            <h4>Оставить комментарий</h4>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary">Отправить</button>
+            </form>
         </div>
     </div>
 {% endblock %}
