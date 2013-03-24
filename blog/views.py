@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from blog.models import Post
+from blog.models import Post, Tag
 from blog.forms import CommentForm
 
 
@@ -20,3 +20,9 @@ def post_detail(request, post_id):
     else:
         form = CommentForm()
     return render(request, 'blog/post_detail.html', {'post': post, 'form': form})
+
+
+def tag_posts(request, tag_id):
+    tag = get_object_or_404(Tag, id=tag_id)
+    posts = tag.posts.all().order_by('-pub_date')
+    return render(request, 'blog/post_list.html', {'posts': posts, 'tag': tag})

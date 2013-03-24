@@ -1,6 +1,9 @@
 {% extends "blog/base.html" %}
 
 {% block content %}
+    {% if tag %}
+        <p class="lead">Записи с тегом <span class="label">{{ tag.name }}</span></p>
+    {% endif %}
     {% for post in posts %}
         <div class="post">
             <h2><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></h2>
