@@ -1,4 +1,5 @@
 from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.forms import UserCreationForm
 from blog.models import Post, Tag
 from blog.forms import CommentForm
 
@@ -26,3 +27,14 @@ def tag_posts(request, tag_id):
     tag = get_object_or_404(Tag, id=tag_id)
     posts = tag.posts.all().order_by('-pub_date')
     return render(request, 'blog/post_list.html', {'posts': posts, 'tag': tag})
+
+
+def register(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('login')
+    else:
+        form = UserCreationForm()
+    return render(request, 'registration/register.html', {'form': form})
