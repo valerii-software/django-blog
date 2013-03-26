@@ -1,0 +1,20 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="span4">
+            <h2>Вход</h2>
+            {% if form.errors %}
+                <div class="alert alert-error">Неверный логин или пароль.</div>
+            {% endif %}
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary">Войти</button>
+            </form>
+            <p>Нет аккаунта? <a href="{% url 'register' %}">Регистрация</a></p>
+        </div>
+    </div>
+{% endblock %}
