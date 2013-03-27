@@ -29,12 +29,18 @@
                 <p class="muted">Пока нет комментариев.</p>
             {% endfor %}
 
-            <h4>Оставить комментарий</h4>
-            <form method="post">
-                {% csrf_token %}
-                {{ form.as_p }}
-                <button type="submit" class="btn btn-primary">Отправить</button>
-            </form>
+            {% if user.is_authenticated %}
+                <h4>Оставить комментарий</h4>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary">Отправить</button>
+                </form>
+            {% else %}
+                <p class="muted">
+                    <a href="{% url 'login' %}">Войдите</a>, чтобы оставить комментарий.
+                </p>
+            {% endif %}
         </div>
     </div>
 {% endblock %}

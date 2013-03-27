@@ -11,15 +11,17 @@ def post_list(request):
 
 def post_detail(request, post_id):
     post = get_object_or_404(Post, id=post_id)
+    form = CommentForm()
     if request.method == 'POST':
+        if not request.user.is_authenticated():
+            return redirect('login')
         form = CommentForm(request.POST)
         if form.is_valid():
             comment = form.save(commit=False)
             comment.post = post
+            comment.name = request.user.username
             comment.save()
             return redirect('post_detail', post_id=post.id)
-    else:
-        form = CommentForm()
     return render(request, 'blog/post_detail.html', {'post': post, 'form': form})
 
 
